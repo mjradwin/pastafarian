@@ -47,6 +47,12 @@ app.use(compress({
       [zlib.constants.BROTLI_PARAM_QUALITY]: 6,
     },
   },
+  zstd: {
+    params: {
+      // eslint-disable-next-line n/no-unsupported-features/node-builtins
+      [zlib.constants.ZSTD_c_compressionLevel]: 12,
+    },
+  },
 }));
 
 app.use(conditional());
