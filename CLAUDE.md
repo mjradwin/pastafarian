@@ -30,7 +30,7 @@ node --test --test-name-pattern='llms.txt' test/agents.test.js   # tests whose n
 
 `markdown.js` handles `Accept: text/markdown` for the homepage, event pages and errors. Its templates are separate from the EJS views, so content changes usually need making in both.
 
-`parser/` (iCalendar to YAML) and `similar/` (fills in missing emoji) are standalone one-off data tools, not part of the server. `parser/` has its own dependencies.
+`tools/` holds standalone one-off data scripts, not part of the server: `tools/parser/` (iCalendar to YAML; has its own dependencies, run from its own directory with a `basic.ics` there) and `tools/similar/` (fills in missing emoji; run from the repo root).
 
 ## Caching
 

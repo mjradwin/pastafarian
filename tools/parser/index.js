@@ -3,7 +3,7 @@ const fs = require('fs');
 const YAML = require('yaml');
 
 const emojiRegex = /([\u0300-\uFFFF ]+)$/;
-const yamlStr = fs.readFileSync('../data/pastafarian.yaml', 'utf8');
+const yamlStr = fs.readFileSync('../../data/pastafarian.yaml', 'utf8');
 const pastafarian = YAML.parse(yamlStr);
 
 const emojiMap = new Map();

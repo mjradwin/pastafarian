@@ -1,5 +1,5 @@
 import {distance, closest} from 'fastest-levenshtein';
-import {rawEvents, cleanStr} from '../events.js';
+import {rawEvents, cleanStr} from '../../events.js';
 
 const emojiMap = new Map();
 
