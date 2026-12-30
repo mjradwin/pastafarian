@@ -13,7 +13,7 @@
   "license": "BSD-2-Clause",
   "type": "module",
   "engines": {
-    "node": ">=22.x"
+    "node": "26.x"
   },
   "allowScripts": {
     "murmurhash3": true
