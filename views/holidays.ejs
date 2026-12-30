@@ -2,7 +2,11 @@
   title: 'Pastafarian Holidays 🍝',
 }) -%>
 <link rel="canonical" href="https://www.pastafariancalendar.com/holidays">
+<script>document.documentElement.classList.add('js');</script>
 <style>
+.js #holiday-list {
+  display: none;
+}
 .fc table {
   margin: 0;
 }
@@ -31,7 +35,8 @@ td.fc-list-event-graphic {
   background-color: var(--marked);
 }
 </style>
-<script defer src="https://cdn.jsdelivr.net/npm/fullcalendar@6.1.22/index.global.min.js" integrity="sha384-a9qx08ufzJ+0qbHzdqA+GYiSayQQB5BK2YGS/HQT9cxhQm+GhiXFj1ByVXa93ZRR" crossorigin="anonymous"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/fullcalendar@6.1.22/index.global.min.js" integrity="sha384-a9qx08ufzJ+0qbHzdqA+GYiSayQQB5BK2YGS/HQT9cxhQm+GhiXFj1ByVXa93ZRR" crossorigin="anonymous"
+  onerror="document.documentElement.classList.remove('js')"></script>
 </head>
 <body>
 <header>
@@ -39,6 +44,15 @@ td.fc-list-event-graphic {
 </header>
 <main>
 <div id="calendar"></div>
+<%# Shown when the interactive calendar can't run %>
+<div id="holiday-list">
+<h1>Pastafarian Holidays</h1>
+<ul>
+<% for (const ev of events) { -%>
+<li><time datetime="<%=ev.start%>"><%=ev.d.format('ddd, MMMM D, YYYY')%></time>: <a href="<%=ev.url%>"><%=ev.title%></a></li>
+<% } -%>
+</ul>
+</div>
 </main>
 <%- await include('partials/footer.ejs') _%>
 <script type="module">

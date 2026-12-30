@@ -1,7 +1,7 @@
 domains:
-- domain: pastafariancalendar.com
-  type: PRIMARY
 - domain: www.pastafariancalendar.com
+  type: PRIMARY
+- domain: pastafariancalendar.com
   type: ALIAS
 envs:
 - key: TZ

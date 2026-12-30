@@ -2,6 +2,7 @@ import compress from 'koa-compress';
 import error from 'koa-error';
 import xResponseTime from 'koa-better-response-time';
 import conditional from 'koa-conditional-get';
+import dayjs from 'dayjs';
 import Koa from 'koa';
 import koaLogger from 'koa-pino-logger';
 import path, {basename} from 'node:path';
@@ -17,11 +18,13 @@ import {icalFeed} from './feed.js';
 import {sitemap} from './sitemap.js';
 import {matomoTrack} from './analytics.js';
 import {makeETag} from './etag.js';
+import {markdownErrors} from './markdown.js';
+import {makeEvents, holidayHash} from './events.js';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
 
-const app = new Koa();
+export const app = new Koa();
 
 /*
 const transport = pino.transport({
@@ -69,6 +72,7 @@ app.use(error({
   engine: 'ejs',
   template: path.join(__dirname, 'views', 'error.ejs'),
 }));
+app.use(markdownErrors);
 
 const CACHE_CONTROL_IMMUTABLE = 'public, max-age=31536000, s-maxage=31536000';
 
@@ -101,7 +105,20 @@ app.use(async function router(ctx, next) {
     return homepage(ctx);
   } else if (rpath.startsWith('/holidays') && rpath.endsWith('.json')) {
     return holidaysJsonApp(ctx);
-  } else if (rpath === '/privacy' || rpath === '/about' || rpath === '/holidays') {
+  } else if (rpath === '/holidays') {
+    const today = dayjs();
+    ctx.set('Cache-Control', 'public');
+    matomoTrack(ctx, 'holidays');
+    ctx.response.etag = makeETag(ctx, {today: today.format('YYYYMMDD'), holidayHash});
+    ctx.status = 200;
+    if (ctx.fresh) {
+      ctx.status = 304;
+      return;
+    }
+    // This month and next, for clients that don't run FullCalendar
+    const events = makeEvents(today.startOf('month'), today.add(1, 'month').endOf('month').startOf('day'));
+    return ctx.render('holidays', {events});
+  } else if (rpath === '/privacy' || rpath === '/about') {
     const page = basename(rpath);
     ctx.set('Cache-Control', 'public');
     matomoTrack(ctx, rpath.substring(1));
@@ -131,7 +148,10 @@ const DOCUMENT_ROOT = path.join(__dirname, 'static');
 app.use(serve(DOCUMENT_ROOT, {defer: false}));
 
 const port = process.env.NODE_PORT || 8080;
-app.listen(port, () => {
-  const msg = 'Koa server listening on port ' + port;
-  console.log(msg);
-});
+// Tests import the app without starting the server
+if (import.meta.main) {
+  app.listen(port, () => {
+    const msg = 'Koa server listening on port ' + port;
+    console.log(msg);
+  });
+}

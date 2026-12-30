@@ -2,6 +2,7 @@ import dayjs from 'dayjs';
 import { makeETag } from './etag.js';
 import { isoDateStringToDate, makeEvent, eventJsonLD } from './events.js';
 import { matomoTrack } from './analytics.js';
+import { prefersMarkdown } from './markdown.js';
 
 export async function eventDetailApp(ctx) {
   const rpath = ctx.request.path;
@@ -17,8 +18,12 @@ export async function eventDetailApp(ctx) {
   if (!ev) {
     ctx.status = 404;
     ctx.set('Cache-Control', 'private');
+    const title = `Unknown Pastafarian Holy Day on ${d.format('MMMM D, YYYY')}`;
+    if (prefersMarkdown(ctx)) {
+      ctx.throw(404, title); // rendered by markdownErrors
+    }
     return ctx.render('tbd', {
-      title: `Unknown Pastafarian Holy Day on ${d.format('MMMM D, YYYY')}`,
+      title,
       d,
       today,
     });
