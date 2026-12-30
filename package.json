@@ -19,24 +19,24 @@
     "murmurhash3": true
   },
   "dependencies": {
-    "@hebcal/core": "^6.8.2",
-    "@hebcal/icalendar": "^7.0.0",
+    "@hebcal/core": "^7.0.1",
+    "@hebcal/icalendar": "^7.1.0",
     "@koa/ejs": "^5.1.0",
     "@koa/etag": "^5.0.2",
-    "dayjs": "^1.11.21",
-    "ejs": "^6.0.1",
+    "dayjs": "^1.11.23",
+    "ejs": "^7.0.2",
     "fastest-levenshtein": "^1.0.16",
     "http-errors": "^2.0.1",
-    "koa": "^3.2.1",
+    "koa": "^3.3.1",
     "koa-better-response-time": "^1.3.0",
-    "koa-compress": "^5.2.2",
+    "koa-compress": "^5.3.0",
     "koa-conditional-get": "^3.0.0",
     "koa-error": "^3.2.0",
     "koa-pino-logger": "^5.0.0",
     "koa-static": "^5.0.0",
     "murmurhash3": "^0.5.0",
-    "simpledotcss": "^2.3.7",
-    "transliteration": "^2.6.1",
-    "yaml": "^2.9.0"
+    "simpledotcss": "^2.3.10",
+    "transliteration": "^2.7.0",
+    "yaml": "^2.9.1"
   }
 }
