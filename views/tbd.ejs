@@ -4,13 +4,13 @@
 <body>
 <header>
 <%- await include('partials/navbar.ejs') -%>
-<h2>🗓️ Unknown Holiday 🗓️
-<small class="text-muted">&middot; <time datetime="<%=d.format('YYYY-MM-DD')%>" class="text-nowrap"><%=d.format('MMMM D')%></time></small></h2>
+<h1>🗓️ Unknown Holiday 🗓️
+<small class="text-muted">&middot; <time datetime="<%=d.format('YYYY-MM-DD')%>" class="text-nowrap"><%=d.format('MMMM D')%></time></small></h1>
 </header>
 <main>
 <p class="lead">Every day is special, so there definitely
   <%=d.isBefore(today, 'day') ? 'was' : 'will be'%> a Pastafarian Holy Day on
-<time datetime="<%=d.format('YYYY-MM-DD')%>" class="text-nowrap text-success"><%=d.format('dddd, MMMM D, YYYY')%></time>.</p>
+<time datetime="<%=d.format('YYYY-MM-DD')%>" class="text-nowrap"><%=d.format('dddd, MMMM D, YYYY')%></time>.</p>
 <p class="lead">Sorry, we don't happen to know the name of the holiday right now.</p>
 <p>Pastafarian <a href="/holidays">holidays</a> are observed by adherents of Pastafarianism,
 a social movement that promotes a light-hearted view of religion.</p>

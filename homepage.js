@@ -1,7 +1,14 @@
+import fs from 'node:fs';
 import dayjs from 'dayjs';
 import { matomoTrack } from './analytics.js';
 import { makeEvents, eventJsonLD, holidayHash } from './events.js';
 import { makeETag } from './etag.js';
+
+// Small enough (6 KB) to inline in the page. The package doesn't export its
+// minified browser build, so locate it relative to package.json
+const autocompleterJs = fs.readFileSync(
+  new URL('autocomplete.min.js', import.meta.resolve('autocompleter/package.json')), 'utf8')
+  .replace(/\/\/# sourceMappingURL=.*\s*$/, '');
 
 export async function homepage(ctx) {
   const today = dayjs();
@@ -28,5 +35,6 @@ export async function homepage(ctx) {
     ev,
     yearStr,
     upcoming,
+    autocompleterJs,
   });
 }

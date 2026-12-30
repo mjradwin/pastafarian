@@ -7,22 +7,21 @@
 <body>
 <header>
 <%- await include('partials/navbar.ejs') -%>
-<h2><%-ev.emoji ? ev.emoji + '&nbsp;' : ''%><%=ev.subject%><%-ev.emoji ? '&nbsp;' + ev.emoji : ''%>
-<small class="text-muted">&middot; <time datetime="<%=d.format('YYYY-MM-DD')%>" class="text-nowrap"><%=d.format('MMMM D')%></time></small></h2>
+<h1><%-ev.emoji ? ev.emoji + '&nbsp;' : ''%><%=ev.subject%><%-ev.emoji ? '&nbsp;' + ev.emoji : ''%>
+<small class="text-muted">&middot; <time datetime="<%=d.format('YYYY-MM-DD')%>" class="text-nowrap"><%=d.format('MMMM D')%></time></small></h1>
 </header>
 <main>
-<p class="lead"><span class="text-nowrap"><%=ev.subject%></span> is a Pastafarian Holy Day which <%=d.isBefore(today, 'day') ? 'occurred' : 'occurs'%> on
-<time datetime="<%=d.format('YYYY-MM-DD')%>" class="text-nowrap text-success"><%=d.format('dddd, MMMM D, YYYY')%></time>.</p>
+<p class="lead"><%=ev.subject%> is a Pastafarian Holy Day which <%=d.isBefore(today, 'day') ? 'occurred' : 'occurs'%> on
+<time datetime="<%=d.format('YYYY-MM-DD')%>" class="text-nowrap"><%=d.format('dddd, MMMM D, YYYY')%></time>.</p>
 <% if (ev.desc) { %><p><%=ev.desc%>&nbsp;<sup><a href="<%=ev.url2%>">[1]</a></sup></p><% } %>
 <p>Pastafarian <a href="/holidays">holidays</a> are observed by adherents of Pastafarianism,
 the world’s fastest-growing carbohydrate-based religion.</p>
 <p>R’amen!</p>
-<div class="post-navigation d-flex justify-content-between">
+<div class="d-flex justify-content-between">
 <% if (typeof prev === 'object' && prev !== null) { %>
 <div class="pe-2">
   <a class="button" href="<%=prev.url%>" title="<%=prev.subject%>">
-    <span class="arrow">←</span>
-    <span class="title"><%=prev.subject%> <%=prev.emoji%></span>
+    ← <%=prev.subject%> <%=prev.emoji%>
     <br><%=prev.d.format('MMMM D')%>
   </a>
 </div>
@@ -30,26 +29,23 @@ the world’s fastest-growing carbohydrate-based religion.</p>
 <% if (typeof next === 'object' && next !== null) { %>
 <div class="ps-2">
   <a class="button" href="<%=next.url%>" title="<%=next.subject%>">
-    <span class="title"><%=next.emoji%> <%=next.subject%></span>
-    <span class="arrow">→</span>
+    <%=next.emoji%> <%=next.subject%> →
     <br><%=next.d.format('MMMM D')%>
   </a>
 </div>
 <% } %>
 </div>
 </main>
-<script>
-document.addEventListener('keydown', function(e) {
-  if (e.key === 'ArrowLeft' && !e.metaKey) {
-    var linkEl = document.querySelector('link[rel=prev]');
-    if (linkEl) {
-      document.location.href = linkEl.href;
-    }
-  } else if (e.key === 'ArrowRight' && !e.metaKey) {
-    var linkEl = document.querySelector('link[rel=next]');
-    if (linkEl) {
-      document.location.href = linkEl.href;
-    }
+<script type="module">
+document.addEventListener('keydown', (e) => {
+  // Leave browser shortcuts such as Alt+Left (back) alone
+  if (e.altKey || e.ctrlKey || e.metaKey || e.shiftKey) {
+    return;
+  }
+  const rel = {ArrowLeft: 'prev', ArrowRight: 'next'}[e.key];
+  const link = rel && document.querySelector(`link[rel=${rel}]`);
+  if (link) {
+    location.href = link.href;
   }
 });
 </script>

@@ -3,6 +3,8 @@
 <meta charset="utf-8">
 <title><%= title %></title>
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="/favicon.ico" sizes="32x32">
+<link rel="icon" href="/i/fsm_calendar2.svg" type="image/svg+xml">
 <link rel="stylesheet" href="/i/simple.min.css">
 <style>
 :root {
@@ -18,6 +20,10 @@ a:hover,a:focus {
 a:not([href]):not([class]),a:not([href]):not([class]):hover {
   color: inherit;
   text-decoration: none;
+}
+header nav + h1 {
+  font-size: clamp(2.1rem, 6vw, 2.6rem);
+  margin-top: 2rem;
 }
 .icon {
   display: inline-block;

@@ -4,6 +4,7 @@
   --sans-font: -apple-system, BlinkMacSystemFont, "Avenir Next", Avenir,
     "Nimbus Sans L", Roboto, "Noto Sans", "Segoe UI", Arial, Helvetica,
     "Helvetica Neue", sans-serif;
+  --serif-font: ui-serif, Georgia, Cambria, "Times New Roman", Times, serif;
   --mono-font: Consolas, Menlo, Monaco, "Andale Mono", "Ubuntu Mono", monospace;
   --standard-border-radius: 5px;
   --border-width: 1px;
@@ -198,7 +199,7 @@ input[type="button"] {
   border: var(--border-width) solid var(--accent);
   background-color: var(--accent);
   color: var(--accent-text);
-  padding: 0.5rem 0.9rem;
+  padding: 0.5em;
   text-decoration: none;
   line-height: normal;
 }
@@ -288,6 +289,7 @@ header nav a:hover,
 header nav a.current,
 header nav a[aria-current="page"],
 header nav a[aria-current="true"] {
+  background: var(--bg);
   border-color: var(--accent);
   color: var(--accent);
   cursor: pointer;
@@ -300,6 +302,10 @@ header nav a[aria-current="true"] {
     padding: 0;
     text-decoration: underline;
     line-height: 1;
+  }
+
+  header nav a.current {
+    background: none;
   }
 }
 
@@ -377,7 +383,7 @@ summary {
   font-weight: bold;
   padding: 0.7rem 1rem;
   margin: -0.7rem -1rem;
-  word-break: break-all;
+  word-break: break-word;
 }
 
 details[open] > summary + * {
@@ -392,6 +398,10 @@ details[open] > :last-child {
   margin-bottom: 0;
 }
 
+details h2:first-of-type {
+  margin-top: 0;
+}
+
 /* Format tables */
 table {
   border-collapse: collapse;
@@ -400,7 +410,7 @@ table {
 
 figure > table {
   width: max-content;
-  margin: 0;
+  margin: 0 auto;
 }
 
 td,
@@ -553,7 +563,7 @@ mark {
 }
 
 mark a {
-  color: #0d47a1;
+  color: var(--accent);
 }
 
 img,
@@ -569,8 +579,16 @@ figure {
   overflow-x: auto;
 }
 
+figure > a:has(> img, > picture > img) {
+  display: block;
+  width: fit-content;
+  margin-inline: auto;
+}
+
 figure > img,
-figure > picture > img {
+figure > picture > img,
+figure > a > img,
+figure > a > picture > img {
   display: block;
   margin-inline: auto;
 }
@@ -637,6 +655,14 @@ pre code {
   padding: 0;
 }
 
+/* Links that wrap code (common on docs sites) otherwise show code-coloured
+   text with an accent-coloured underline. Colour the whole link like the code,
+   so the underline matches the text it sits under. */
+a:has(> code),
+a:visited:has(> code) {
+  color: var(--code);
+}
+
 /* Progress bars */
 /* Declarations are repeated because you */
 /* cannot combine vendor-specific selectors */
@@ -680,6 +706,10 @@ dialog::backdrop {
   opacity: 0.8;
 }
 
+dialog h2:first-of-type {
+  margin-top: 0;
+}
+
 @media only screen and (max-width: 720px) {
   dialog {
     max-width: calc(100vw - 2rem);
@@ -708,6 +738,14 @@ sub {
   border-radius: var(--standard-border-radius);
   padding: 1.5rem;
   margin: 2rem 0;
+}
+
+div.notice p:first-of-type {
+	margin-top: 0;
+}
+
+div.notice p:last-of-type {
+	margin-bottom: 0;
 }
 
 /* Print */
@@ -748,7 +786,7 @@ sub {
   mark {
     border: var(--border-width) solid var(--border);
   }
-  pre, table, figure, img, svg {
+  figure {
     break-inside: avoid;
   }
   pre code {

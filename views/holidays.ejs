@@ -3,6 +3,9 @@
 }) -%>
 <link rel="canonical" href="https://www.pastafariancalendar.com/holidays">
 <style>
+.fc table {
+  margin: 0;
+}
 .fc-event {
   color: var(--text);
   border: unset;
@@ -28,44 +31,39 @@ td.fc-list-event-graphic {
   background-color: var(--marked);
 }
 </style>
+<script defer src="https://cdn.jsdelivr.net/npm/fullcalendar@6.1.22/index.global.min.js" integrity="sha384-a9qx08ufzJ+0qbHzdqA+GYiSayQQB5BK2YGS/HQT9cxhQm+GhiXFj1ByVXa93ZRR" crossorigin="anonymous"></script>
 </head>
 <body>
 <header>
 <%- await include('partials/navbar.ejs') -%>
 </header>
 <main>
-<div id='calendar-container'>
-<div id='calendar'></div>
-</div>
+<div id="calendar"></div>
 </main>
 <%- await include('partials/footer.ejs') _%>
-<script src="https://cdn.jsdelivr.net/npm/fullcalendar@6.1.19/index.global.min.js" integrity="sha384-LjuMvep2w70bTtVscyL+xkqhYr7Y0kTM4t5cwWMy0xOTfl5duHb7MnP6K3J3/4Mk" crossorigin="anonymous"></script>
-<script>
-document.addEventListener('DOMContentLoaded', function() {
-var calendarEl = document.getElementById('calendar');
-var opts = {
+<script type="module">
+const isMobile = window.matchMedia('(max-width: 767px)').matches;
+const calendar = new FullCalendar.Calendar(document.getElementById('calendar'), {
   timeZone: 'UTC',
-  initialView: window.outerWidth < 768 ? 'listMonth' : 'dayGridMonth',
+  initialView: isMobile ? 'listMonth' : 'dayGridMonth',
   headerToolbar: {
     start: 'title',
     end: 'prevYear,prev today next,nextYear',
   },
   events: '/events.json',
-};
-if (window.outerWidth < 768) {
-  opts.height = 640;
-}
-var calendar = new FullCalendar.Calendar(calendarEl, opts);
-calendar.render();
-document.addEventListener('keydown', function(e) {
-  if (e.keyCode == 37) {
-  calendar.prev();
-  } else if (e.keyCode == 39) {
-  calendar.next();
-  }
+  ...(isMobile && {height: 640}),
 });
-window['pastaFullCalendar'] = calendar;
-// calendar.changeView('dayGridMonth');
+calendar.render();
+document.addEventListener('keydown', (e) => {
+  // Leave browser shortcuts such as Alt+Left (back) alone
+  if (e.altKey || e.ctrlKey || e.metaKey || e.shiftKey) {
+    return;
+  }
+  if (e.key === 'ArrowLeft') {
+    calendar.prev();
+  } else if (e.key === 'ArrowRight') {
+    calendar.next();
+  }
 });
 </script>
 </body>
