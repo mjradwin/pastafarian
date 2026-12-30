@@ -2,7 +2,8 @@ import {after, before, test} from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import {app} from '../app.js';
-import {rawEvents} from '../events.js';
+import {rawEvents, holidayHash} from '../events.js';
+import {holidaysLastmod, holidaysLastmodHash} from '../sitemap.js';
 
 const CHROME_ACCEPT = 'text/html,application/xhtml+xml,application/xml;q=0.9,image/avif,image/webp,*/*;q=0.8';
 let server;
@@ -224,4 +225,28 @@ test('JSON endpoints match their llms.txt descriptions', async () => {
   const holidays = JSON.parse((await get('/holidays.json')).body);
   assert.ok(holidays.length > 0);
   assert.ok(holidays.every((h) => h.day && h.value && h.subject && h.url));
+});
+
+test('sitemap index lists every year of holidays, newest first', async () => {
+  const {status, body} = await get('/sitemap.xml');
+  assert.equal(status, 200);
+  const years = [...body.matchAll(/<loc>[^<]+\/sitemap-(\d{4})\.xml<\/loc>/g)].map((m) => m[1]);
+  const expected = [...new Set(Object.keys(rawEvents).map((d) => d.substring(0, 4)))].sort().reverse();
+  assert.deepEqual(years, expected);
+  for (const year of years) {
+    const urls = (await get(`/sitemap-${year}.xml`)).body.match(/<loc>/g) ?? [];
+    assert.equal(urls.length, Object.keys(rawEvents).filter((d) => d.startsWith(year)).length, year);
+  }
+});
+
+test('sitemaps use the date the holiday data last changed', async () => {
+  assert.equal(holidayHash, holidaysLastmodHash,
+      'data/pastafarian.yaml changed: update holidaysLastmod to today and ' +
+      `holidaysLastmodHash to '${holidayHash}' in sitemap.js`);
+  assert.match(holidaysLastmod, /^\d{4}-\d\d-\d\d$/);
+  for (const path of ['/sitemap.xml', '/sitemap-2027.xml']) {
+    const {body} = await get(path);
+    const lastmods = new Set([...body.matchAll(/<lastmod>([^<]+)<\/lastmod>/g)].map((m) => m[1]));
+    assert.deepEqual([...lastmods], [holidaysLastmod], path);
+  }
 });
