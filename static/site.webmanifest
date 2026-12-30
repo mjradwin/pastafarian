@@ -1,8 +1,11 @@
 {
-    "name": "Pastafarian Calendar",
-    "short_name": "Pastafarian holiday calendar",
+    "id": "/",
+    "lang": "en",
+    "name": "Pastafarian Holiday Calendar",
+    "short_name": "Pastafarian",
     "description": "Pastafarian holidays are observed by adherents of Pastafarianism, a social movement that promotes a light-hearted view of religion",
     "start_url": "/",
+    "scope": "/",
     "icons": [
         {
             "src": "/android-chrome-192x192.png",
