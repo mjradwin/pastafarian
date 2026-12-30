@@ -70,6 +70,39 @@ function eventLink(ev) {
   return `[${ev.title}](${baseUrl}${ev.url})`;
 }
 
+function eventDescription(ev) {
+  if (!ev.desc) {
+    return '';
+  }
+  return `\n${ev.desc}${ev.url2 ? ` ([more](${ev.url2}))` : ''}\n`;
+}
+
+/**
+ * @param {any} ev
+ * @param {any} prev previous day's event, or null
+ * @param {any} next next day's event, or null
+ * @return {string}
+ */
+export function eventMarkdown(ev, prev, next) {
+  const nearby = [['Previous', prev], ['Next', next]]
+      .filter(([, e]) => e)
+      .map(([label, e]) => `- ${label}: ${eventLink(e)}, ${e.d.format('MMMM D, YYYY')}\n`);
+  return `# ${ev.title}
+
+${ev.subject} is a Pastafarian Holy Day on ${ev.d.format('dddd, MMMM D, YYYY')}.
+${eventDescription(ev)}
+Pastafarian holidays are observed by adherents of Pastafarianism, the world’s
+fastest-growing carbohydrate-based religion.
+
+R’amen!
+
+## More
+
+${nearby.join('')}- [Holiday calendar](${baseUrl}/holidays)
+- [Guide for agents](${baseUrl}/llms.txt): JSON endpoints and when to use this site
+`;
+}
+
 /**
  * @param {import('dayjs').Dayjs} today
  * @param {any} ev today's event
@@ -77,7 +110,6 @@ function eventLink(ev) {
  * @return {string}
  */
 export function homepageMarkdown(today, ev, upcoming) {
-  const desc = ev.desc ? `\n${ev.desc} ([more](${ev.url2}))\n` : '';
   const rows = upcoming.map((e) => `- ${e.d.format('ddd, MMMM D, YYYY')}: ${eventLink(e)}`);
   return `# Pastafarian Holiday Calendar
 
@@ -88,7 +120,7 @@ for every day of the year.
 ## Today: ${today.format('dddd, MMMM D, YYYY')}
 
 ${eventLink(ev)}
-${desc}
+${eventDescription(ev)}
 ## Upcoming Holy Days
 
 ${rows.join('\n')}

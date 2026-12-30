@@ -75,17 +75,44 @@ for (const accept of [
   });
 }
 
-test('homepage representations have separate ETags', async () => {
-  const html = await get('/', 'text/html');
-  const md = await get('/', 'text/markdown');
+for (const path of ['/2027-03-04', '/any-name-2027-01-01']) {
+  test(`${path} is Markdown or HTML, and not in shared caches`, async () => {
+    const md = await get(path, 'text/markdown');
+    assert.equal(md.status, 200);
+    assert.equal(md.type, 'text/markdown; charset=utf-8');
+    assert.match(md.body, /^# .+\n\n.+ is a Pastafarian Holy Day on \w+, \w+ \d+, 2027\.\n/);
+    assert.match(md.body, /^- Previous: \[.+, 202\d$/m);
+    assert.match(md.body, /^- Next: \[.+, 2027$/m);
+
+    const html = await get(path, CHROME_ACCEPT);
+    assert.equal(html.type, 'text/html; charset=utf-8');
+    for (const {res} of [md, html]) {
+      assertVaryAccept(res);
+      assert.equal(res.headers.get('cache-control'), 'private');
+    }
+  });
+}
+
+test('every holiday page renders as Markdown', async () => {
+  const dates = Object.keys(rawEvents).filter((d) => d >= '2026');
+  for (const date of dates) {
+    const {status, body} = await get(`/${date}`, 'text/markdown');
+    assert.equal(status, 200, date);
+    assert.doesNotMatch(body, /undefined|null|\[object/, date);
+  }
+});
+
+for (const path of ['/', '/2027-03-04']) test(`${path} representations have separate ETags`, async () => {
+  const html = await get(path, 'text/html');
+  const md = await get(path, 'text/markdown');
   const etag = md.res.headers.get('etag');
   assert.notEqual(etag, html.res.headers.get('etag'));
   // fetch adds Cache-Control: no-cache to conditional requests unless one is set
   const cond = {'If-None-Match': etag, 'Cache-Control': 'max-age=0'};
-  const same = await get('/', 'text/markdown', cond);
+  const same = await get(path, 'text/markdown', cond);
   assert.equal(same.status, 304);
   assertVaryAccept(same.res);
-  assert.equal((await get('/', 'text/html', cond)).status, 200);
+  assert.equal((await get(path, 'text/html', cond)).status, 200);
 });
 
 test('homepage has content, sequential headings and metadata without JavaScript', async () => {
