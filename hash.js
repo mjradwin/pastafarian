@@ -1,4 +1,4 @@
-import {murmur128Sync} from 'murmurhash3';
+import {murmur128Sync} from '@hebcal/murmurhash3';
 
 export function murmur128SyncBase64(str) {
   const arr4 = murmur128Sync(str);

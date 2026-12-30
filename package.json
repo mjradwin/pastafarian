@@ -1,6 +1,6 @@
 {
   "name": "pastafarian-calendar",
-  "version": "1.3.5",
+  "version": "1.4.0",
   "description": "PastafarianCalendar.com web server",
   "scripts": {
     "start": "node app.js",
@@ -15,12 +15,10 @@
   "engines": {
     "node": "26.x"
   },
-  "allowScripts": {
-    "murmurhash3": true
-  },
   "dependencies": {
     "@hebcal/core": "^7.0.1",
     "@hebcal/icalendar": "^7.1.0",
+    "@hebcal/murmurhash3": "^1.0.0",
     "@koa/ejs": "^5.1.0",
     "@koa/etag": "^5.0.2",
     "dayjs": "^1.11.23",
@@ -34,7 +32,6 @@
     "koa-error": "^3.2.0",
     "koa-pino-logger": "^5.0.0",
     "koa-static": "^5.0.0",
-    "murmurhash3": "^0.5.0",
     "simpledotcss": "^2.3.10",
     "transliteration": "^2.7.0",
     "yaml": "^2.9.1"
